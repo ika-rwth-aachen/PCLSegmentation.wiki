@@ -66,3 +66,44 @@ For the installation of docker, we refer to the official installation guide:
 - Check out the [official documentation](https://wiki.ros.org/docker/Tutorials/GUI) for more details and in case this does not work.
 - If your machine has a **Nvidia GPU**, and if you want to use that GPU for faster computation you can also try to install [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html). However, this is **not required** as all exercises can be executed on CPU.
 
+
+## Task 1
+
+Replace the `ros::spin()` command with the following lines:
+```c++
+// START TASK 1 CODE
+
+ros::Rate loop_rate(50); // 20ms --> 50Hz
+ROS_INFO("Vehicle controller is running...");
+
+while (ros::ok())
+{
+  ros::spinOnce();
+  loop_rate.sleep();
+}
+
+// END TASK 1 CODE
+
+```
+
+Notes:
+- 20ms corresponds to a rate of 50Hz
+- the `ros::spin()` command is replaced with a while-loop for setting `ros::spinOnce()` as well as a sleep timer, which triggers an execution of 50Hz.
+
+## Task 2
+Add some `ROS_INFO` statements for logging the lidar processing:
+```c++
+void callbackLaserSensor(const sensor_msgs::LaserScanPtr &msg) {
+  // START TASK 2 CODE
+
+  ROS_INFO("Solution: log message on receipt of a new Lidar message.");
+  ROS_INFO("Solution: Lidar distances: right=%2f, front=%2f, left=%2f.",
+           msg->ranges[0],
+           msg->ranges[1],
+           msg->ranges[2]);
+           
+  // End TASK 2 CODE
+
+```
+
+
